@@ -1,0 +1,22 @@
+
+
+
+[Green] ───────── Welcome current_user_name ──────── 
+
+[Blue] ╭─  [White]Osversion
+[Blue] ├─󰨡  [White]Windows NT kernel
+[Blue] ├─  [White]current_user_name
+[Blue] ╰─  [White]powershellversion
+
+[Cyan] ╭─  [White]Shelll: Explorer
+[Cyan] ├─  [White]Windows PowerShell
+[Cyan] ╰─  [White]AnonymicePro Nerd Font
+
+[Red] ╭─  [White]pc_device_info
+[Red] ├─󰍛  [White]cpu_model
+[Red] │    [White]4 cores 8 threads         
+[Red] ├─󰍹  [White]Intel(R) UHD Graphics
+[Red] ├─  [White]1920 x 1080 @ 60.01Hz
+[Red] ├─  [White]16.0 GB
+[Red] ├─  [White]C: cstorage/ctotalGB
+[Red] ╰─  [White]D: dstorage/dtotalGB

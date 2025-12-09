@@ -8,11 +8,25 @@ function draw {
     $art2 = Get-Content $filePath2 -Encoding utf8
     $gap = 3  # spaces between art and device info
 	
+    #Device info setup
+    $info = Get-ComputerInfo
+    $os_data = "$($info.WindowsProductName) $($info.OsArchitecture) $($info.WindowsVersion)"
+    #User
+    $user_name = $env:USERNAME
+    $user_name = ($user_name.Substring(0,1).ToUpper() + $user_name.Substring(1).ToLower())
+    #Powershell version
+    $ver = $PSVersionTable.PSVersion
+    $psversion = "PowerShell $($ver.Major).$($ver.Minor).$($ver.Build).$($ver.Revision)"
+    #Pc model
+    $pcInfo = Get-CimInstance Win32_ComputerSystem
+    $pc_model="$($pcInfo.Manufacturer) $($pcInfo.Model)"
+    #CPU
+    $pc_cpu_model = ((Get-CimInstance Win32_Processor).Name -replace 'CPU', '').Trim()
+    
     #Get storage info
     $drive = Get-PSDrive -Name C
     $c_total = [math]::Round(($drive.Used + $drive.Free) / 1GB, 2)
     $c_free_gb = [math]::Round($drive.Free / 1GB, 2)
-
     $drived = Get-PSDrive -Name D -ErrorAction SilentlyContinue
     if ($drived) {
         $d_total = [math]::Round(($drived.Used + $drived.Free) / 1GB, 2)
@@ -39,6 +53,24 @@ function draw {
             param($line)
             
             #Code to dynamically change stuff in the art/device info
+            #System
+            if ($line -match "Osversion") {
+             $line = $line -replace "Osversion", $os_data
+            }
+            if ($line -match "current_user_name") {
+             $line = $line -replace "current_user_name", $user_name
+            }
+            if ($line -match "powershellversion") {
+             $line = $line -replace "powershellversion", $psversion
+            }
+            if ($line -match "pc_device_info") {
+             $line = $line -replace "pc_device_info", $pc_model
+            }
+            if ($line -match "cpu_model") {
+             $line = $line -replace "cpu_model", $pc_cpu_model
+            }
+            
+            #DRIVE
             if ($line -match "cstorage") {
              $line = $line -replace "cstorage", $c_free_gb
             }
