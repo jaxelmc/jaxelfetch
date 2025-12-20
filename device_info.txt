@@ -15,8 +15,8 @@
 [Red] ╭─  [White]pc_device_info
 [Red] ├─󰍛  [White]cpu_model
 [Red] │    [White]4 cores 8 threads         
-[Red] ├─󰍹  [White]Intel(R) UHD Graphics
-[Red] ├─  [White]1920 x 1080 @ 60.01Hz
-[Red] ├─  [White]16.0 GB
+[Red] ├─󰍹  [White]graphicname
+[Red] ├─  [White]monitor_refreshrate
+[Red] ├─  [White]ram_info
 [Red] ├─  [White]C: cstorage/ctotalGB
 [Red] ╰─  [White]D: dstorage/dtotalGB

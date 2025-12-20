@@ -22,6 +22,13 @@ function draw {
     $pc_model="$($pcInfo.Manufacturer) $($pcInfo.Model)"
     #CPU
     $pc_cpu_model = ((Get-CimInstance Win32_Processor).Name -replace 'CPU', '').Trim()
+    #Graphic Card
+    $graphic_card = Get-CimInstance Win32_VideoController | Select-Object Name
+    #Monitor and Refresh Rate
+    $mon_rate = Get-CimInstance Win32_VideoController; "$($mon_rate.CurrentHorizontalResolution) x $($mon_rate.CurrentVerticalResolution) @ $($mon_rate.CurrentRefreshRate)Hz"
+    #Ram
+    $ram_data = "{0:N1} GB" -f ((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
+
     
     #Get storage info
     $drive = Get-PSDrive -Name C
@@ -68,6 +75,15 @@ function draw {
             }
             if ($line -match "cpu_model") {
              $line = $line -replace "cpu_model", $pc_cpu_model
+            }
+            if ($line -match "graphicname") {
+             $line = $line -replace "graphicname", $graphic_card
+            }
+            if ($line -match "monitor_refreshrate") {
+             $line = $line -replace "monitor_refreshrate", $mon_rate
+            }
+            if ($line -match "ram_data") {
+             $line = $line -replace "ram_data", $ram_info
             }
             
             #DRIVE
